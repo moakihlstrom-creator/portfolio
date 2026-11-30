@@ -253,6 +253,16 @@ body.menu-open {
   }
 }
 
+/* Surfplatta (768–1023 px): kolumnerna blir för smala för två textspalter,
+   så styckena staplas i högra halvan i stället */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero__text,
+  .hero__text + .hero__text,
+  .hero__resume {
+    grid-column: 7 / -1;
+  }
+}
+
 /* ---------- Works ---------- */
 
 .work {
@@ -263,8 +273,13 @@ body.menu-open {
 
 /* Mobil: 6 kolumner, allt staplat (raderna placeras automatiskt) */
 .work__eyebrow  { grid-column: 1 / span 3; }
-.work__category { grid-column: 1 / span 3; }
+.work__category { grid-column: 1 / -1; }
 .work__title    { grid-column: 3 / span 4; }
+
+/* Under designens minsta bredd (375 px) får titeln hela bredden */
+@media (max-width: 374.98px) {
+  .work__title { grid-column: 1 / -1; }
+}
 .work__media    { grid-column: 1 / -1; }
 .work__text     { grid-column: 1 / -1; }
 

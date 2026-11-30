@@ -39,7 +39,7 @@ js/
 5. **Works – innehåll** ✅: avdelare, "Latest work", "Läs mer"-knapp (bara desktop), kategori, titel, bild och beskrivning. Två case på alla skärmstorlekar.
 6. **Works – slider** ✅: bildrad med scroll-snap och pilknappar som skrollar ett kort åt gången och inaktiveras i ändarna.
 7. **Text-sektion** ✅: "Rubrik" plus grid med Tools/Education-listor.
-8. **Responsiv finjustering**: jämförelse med Figma på 375, 768, 1024 och 1440 px.
+8. **Responsiv finjustering** ✅: granskat på 320–1920 px. Hero-texterna staplas på 768–1023 px och titlarna får hela bredden under 375 px.
 9. **Avslut**: tillgänglighet (fokus, kontrast, alt-texter), validering, README.
 
 Varje steg stäms av med dig innan vi går vidare.
