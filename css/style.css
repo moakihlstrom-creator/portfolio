@@ -17,6 +17,72 @@ body {
   padding: var(--grid-margin);
 }
 
+/* ---------- Navigation ---------- */
+
+/* Mobil: namn + Menu-knapp, 20 px padding runt om */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--grid-max-width);
+  margin-inline: auto;
+  padding: var(--grid-margin);
+}
+
+.site-name,
+.menu-toggle {
+  font-size: var(--text-link);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: none;
+}
+
+/* Desktop: stort namn + länkrad, 16 px vertikal padding */
+@media (min-width: 768px) {
+  .site-header {
+    align-items: flex-start;
+    padding-block: var(--grid-gap);
+  }
+
+  .site-name {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+  }
+
+  .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    /* 32 px vid 768 → 100 px vid 1440 (Figma) */
+    gap: clamp(2rem, 10.119vw - 2.857rem, 6.25rem);
+  }
+
+  .site-nav__link {
+    display: block;
+    font-size: var(--text-link);
+    line-height: var(--leading-tight);
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+}
+
+.site-nav__link:hover,
+.site-name:hover,
+.menu-toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Skärmläsartext */
 .visually-hidden {
   position: absolute;

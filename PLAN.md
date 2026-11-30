@@ -35,7 +35,7 @@ assets/
 ## Steg (en commit per steg)
 
 1. **Grund** ✅: filstruktur, semantiskt `index.html`-skelett, reset, design tokens och grid.
-2. **Navigation**: namn och länkar på desktop. Namn och "Menu"-knapp på mobil.
+2. **Navigation** ✅: namn och länkar på desktop. Namn och "Menu"-knapp på mobil.
 3. **Mobilmeny**: helskärmsoverlay med JS-toggle, `aria-expanded`, Esc stänger och skrollen låses när menyn är öppen.
 4. **Hero**: bild, avdelare, "About"-etikett, textkolumner och Resume-länk.
 5. **Works – innehåll**: avdelare, "Latest work", "Läs mer"-knapp, kategori, titel, bild och beskrivning. Två case på desktop och ett på mobil.
