@@ -33,6 +33,9 @@
   --grid-gap: clamp(0.5rem, 0.3239rem + 0.7512vw, 1rem);           /* 8 → 16 */
   --grid-max-width: 1440px;
 
+  /* Works: radavstånd i griden */
+  --works-row-gap: clamp(1.25rem, 0.5898rem + 2.8169vw, 3.125rem);  /* 20 → 50 */
+
   /* Hero: luft ovanför bilden (första grid-raden i Figma) */
   --hero-offset: clamp(6.4375rem, 6.2614rem + 0.7512vw, 6.9375rem); /* 103 → 111 */
 }
