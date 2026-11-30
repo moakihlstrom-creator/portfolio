@@ -1,0 +1,41 @@
+/*
+  Design tokens från Figma (Portfolio_2026).
+  Mobil = 375 px, desktop = 1440 px.
+  Storlekar skalar flytande mellan de två med clamp().
+*/
+:root {
+  /* Färger */
+  --color-bg: #fffefb;
+  --color-text: #1c1512;          /* text/primery */
+  --color-text-body: #000000;
+  --color-placeholder: #d9d9d9;   /* Media Card */
+  --color-control: #343434;       /* Pilknapp */
+  --color-control-disabled: rgba(52, 52, 52, 0.4);
+
+  /* Typsnitt */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Typsnittsstorlekar: 375 px → 1440 px */
+  --text-heading: clamp(2rem, 1.2958rem + 3.0047vw, 4rem);         /* 32 → 64 */
+  --text-subheading: clamp(1.5rem, 1.3239rem + 0.7512vw, 2rem);    /* 24 → 32 */
+  --text-body: clamp(1rem, 0.912rem + 0.3756vw, 1.25rem);          /* 16 → 20 */
+  --text-link: clamp(1rem, 0.912rem + 0.3756vw, 1.25rem);          /* 16 → 20 */
+  --text-case: clamp(1rem, 0.846rem + 0.6573vw, 1.4375rem);        /* 16 → 23 */
+
+  /* Radavstånd */
+  --leading-tight: 1;
+  --leading-heading: 1.3;
+  --leading-body: normal;
+
+  /* Grid: 6 kolumner på mobil, 12 på desktop (se style.css) */
+  --grid-columns: 6;
+  --grid-margin: clamp(1.25rem, -0.0704rem + 5.6338vw, 5rem);      /* 20 → 80 */
+  --grid-gap: clamp(0.5rem, 0.3239rem + 0.7512vw, 1rem);           /* 8 → 16 */
+  --grid-max-width: 1440px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-columns: 12;
+  }
+}
