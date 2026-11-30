@@ -7,6 +7,33 @@ body {
   line-height: var(--leading-body);
 }
 
+/* Tydlig fokusmarkering för tangentbordsanvändare */
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+/* Bildraden går ut till fönsterkanten, så markeringen ritas innanför */
+.slider__track:focus-visible {
+  outline-offset: -2px;
+}
+
+/* "Hoppa till innehållet": dold tills den får fokus */
+.skip-link {
+  position: absolute;
+  top: var(--grid-gap);
+  left: var(--grid-margin);
+  z-index: 3;
+  padding: 8px 12px;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 /* Grid: 6 kolumner på mobil, 12 från 768 px */
 .grid {
   display: grid;
@@ -31,16 +58,12 @@ body {
 
 .site-name,
 .menu-toggle {
+  position: relative;
+  z-index: 2; /* ovanför den öppna menyn */
   font-size: var(--text-link);
   line-height: var(--leading-tight);
   color: var(--color-text);
   white-space: nowrap;
-}
-
-.site-name,
-.menu-toggle {
-  position: relative;
-  z-index: 2; /* ovanför den öppna menyn */
 }
 
 /* Mobil: navigeringen är en helskärmsmeny som är dold tills den öppnas */
@@ -127,7 +150,7 @@ body.menu-open {
 }
 
 .site-nav__link:hover,
-.site-name:hover,
+.site-name a:hover,
 .menu-toggle:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
