@@ -28,8 +28,6 @@ css/
   style.css      – layout och komponenter
 js/
   main.js        – meny + slider
-assets/
-  icons/         – pilikoner från Figma
 ```
 
 ## Steg (en commit per steg)
@@ -39,7 +37,7 @@ assets/
 3. **Mobilmeny** ✅: helskärmsoverlay med JS-toggle, `aria-expanded`, Esc stänger och skrollen låses när menyn är öppen.
 4. **Hero** ✅: bild, avdelare, "About"-etikett, textkolumner och Resume-länk.
 5. **Works – innehåll** ✅: avdelare, "Latest work", "Läs mer"-knapp (bara desktop), kategori, titel, bild och beskrivning. Två case på alla skärmstorlekar.
-6. **Works – slider**: bildrad med scroll-snap och pilknappar som skrollar ett kort åt gången och inaktiveras i ändarna.
+6. **Works – slider** ✅: bildrad med scroll-snap och pilknappar som skrollar ett kort åt gången och inaktiveras i ändarna.
 7. **Text-sektion**: "Rubrik" plus grid med Tools/Education-listor.
 8. **Responsiv finjustering**: jämförelse med Figma på 375, 768, 1024 och 1440 px.
 9. **Avslut**: tillgänglighet (fokus, kontrast, alt-texter), validering, README.

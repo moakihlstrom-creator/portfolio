@@ -292,8 +292,108 @@ body.menu-open {
   display: none;
 }
 
+/* ---------- Slider (bildrad) ---------- */
+
+/* Bildraden fortsätter ut till fönstrets högerkant */
+.works {
+  overflow-x: clip;
+}
+
+.work {
+  container-type: inline-size; /* 100cqi = gridens innerbredd */
+}
+
+.work__slider {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-right: calc(-1 * (var(--grid-margin) + max(0px, (100vw - var(--grid-max-width)) / 2)));
+}
+
+.slider__track {
+  /* Kortens höjd = höjden på ett brett kort som fyller hela griden (mobil) */
+  --card-h: calc(100cqi * 355 / 632);
+
+  display: flex;
+  gap: var(--grid-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.slider__item {
+  flex: none;
+  height: var(--card-h);
+  scroll-snap-align: start;
+}
+
+/* Gör slutet av raden nåbart trots scroll-snap */
+.slider__item:last-child {
+  scroll-snap-align: end;
+}
+
+.slider__item--wide {
+  width: calc(var(--card-h) * 632 / 355);
+}
+
+.slider__item--tall {
+  width: calc(var(--card-h) * 9 / 16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slider__track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Pilknappar */
+.slider__controls {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: flex;
+  gap: calc(var(--control-size) * 12 / 56);
+}
+
+.slider__button {
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  border: calc(var(--control-size) * 1.5 / 56) solid currentColor;
+  border-radius: 50%;
+  color: var(--color-control);
+}
+
+.slider__button svg {
+  width: calc(var(--control-size) * 20 / 56);
+  height: calc(var(--control-size) * 20 / 56);
+}
+
+.slider__button:disabled {
+  color: var(--color-control-disabled);
+  cursor: default;
+}
+
+.slider__button:not(:disabled):hover {
+  border-color: var(--color-control);
+  background-color: var(--color-control);
+  color: var(--color-bg);
+}
+
 /* Desktop: 12 kolumner */
 @media (min-width: 768px) {
+  .slider__track {
+    /* Ett brett kort = 6 kolumner */
+    --card-h: calc((100cqi - var(--grid-gap)) / 2 * 355 / 632);
+  }
+
+  .work__slider   { grid-row: 6; }
+  .work__controls { grid-row: 7; }
+
   .work .divider  { grid-row: 1; }
   .work__eyebrow  { grid-row: 2; grid-column: 1 / span 2; }
   .work__category { grid-row: 3; grid-column: 1 / span 6; }
