@@ -37,8 +37,52 @@ body {
   white-space: nowrap;
 }
 
+.site-name,
+.menu-toggle {
+  position: relative;
+  z-index: 2; /* ovanför den öppna menyn */
+}
+
+/* Mobil: navigeringen är en helskärmsmeny som är dold tills den öppnas */
 .site-nav {
-  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  /* Börjar under headern (namnet) med en extra marginal */
+  padding: calc(var(--grid-margin) * 3 + var(--text-link)) var(--grid-margin) var(--grid-margin);
+  background-color: var(--color-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.site-header.is-open .site-nav {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+.site-nav__link {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .site-header.is-open .site-nav {
+    transition: none;
+  }
 }
 
 /* Desktop: stort namn + länkrad, 16 px vertikal padding */
@@ -54,11 +98,17 @@ body {
   }
 
   .site-nav {
-    display: block;
+    position: static;
+    padding: 0;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    overflow: visible;
+    transition: none;
   }
 
   .site-nav__list {
-    display: flex;
+    flex-direction: row;
     align-items: center;
     /* 32 px vid 768 → 100 px vid 1440 (Figma) */
     gap: clamp(2rem, 10.119vw - 2.857rem, 6.25rem);

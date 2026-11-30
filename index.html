@@ -15,7 +15,7 @@
   <header class="site-header">
     <a class="site-name" href="./">Moa Kihlström</a>
 
-    <nav class="site-nav" aria-label="Huvudmeny">
+    <nav class="site-nav" id="site-nav" aria-label="Huvudmeny">
       <ul class="site-nav__list">
         <li><a class="site-nav__link" href="#about">About</a></li>
         <li><a class="site-nav__link" href="#case">Case</a></li>
@@ -24,8 +24,8 @@
       </ul>
     </nav>
 
-    <!-- Mobilmeny öppnas i steg 3 -->
-    <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+    <!-- Visas bara på mobil. Öppnar navigeringen som helskärmsmeny. -->
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </header>
 
   <main>
