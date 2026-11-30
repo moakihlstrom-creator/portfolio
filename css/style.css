@@ -133,6 +133,102 @@ body.menu-open {
   text-underline-offset: 0.2em;
 }
 
+/* ---------- Gemensamma komponenter ---------- */
+
+/* Bild/Media Card. Grå platshållare tills riktiga bilder läggs in. */
+.media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-placeholder);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+/* Avdelare: 1 px svart linje över hela griden */
+.divider {
+  grid-column: 1 / -1;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--color-text-body);
+  margin-top: -1px; /* linjen ritas ovanför raden och tar ingen höjd, som i Figma */
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  row-gap: var(--grid-gap);
+  padding-top: calc(var(--grid-margin) + var(--hero-offset) + var(--grid-gap));
+  align-items: start;
+}
+
+/* Mobil: 6 kolumner */
+.hero__media {
+  grid-column: 4 / span 3;
+}
+
+.hero__label {
+  grid-column: 1 / span 2;
+  font-size: var(--text-body);
+  line-height: var(--leading-heading);
+  color: var(--color-text);
+}
+
+.hero__text {
+  grid-column: 3 / span 4;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-body);
+  /* Tom rad efter stycket (som i Figma) */
+  margin-bottom: 1.2em;
+  margin-bottom: 1lh;
+}
+
+.hero__resume {
+  grid-column: 3 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-body);
+}
+
+.hero__resume:hover .hero__resume-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Desktop: 12 kolumner */
+@media (min-width: 768px) {
+  .hero__media {
+    grid-column: 7 / span 3;
+  }
+
+  .hero__label {
+    grid-column: 1 / span 6;
+  }
+
+  .hero__text {
+    grid-column: 7 / span 3;
+  }
+
+  .hero__text + .hero__text {
+    grid-column: 10 / span 3;
+  }
+
+  .hero__resume {
+    grid-column: 7 / span 3;
+  }
+}
+
 /* Skärmläsartext */
 .visually-hidden {
   position: absolute;
