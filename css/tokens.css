@@ -36,6 +36,9 @@
   /* Works: radavstånd i griden */
   --works-row-gap: clamp(1.25rem, 0.5898rem + 2.8169vw, 3.125rem);  /* 20 → 50 */
 
+  /* Text-sektion: radavstånd i griden */
+  --info-row-gap: clamp(2rem, 0.8556rem + 4.8826vw, 5.25rem);       /* 32 → 84 */
+
   /* Slider-pilknappar: 47,56 → 56 px (ikon, gap och kant skalar med) */
   --control-size: clamp(2.9727rem, 2.7869rem + 0.7923vw, 3.5rem);
 

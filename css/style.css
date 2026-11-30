@@ -419,6 +419,55 @@ body.menu-open {
   }
 }
 
+/* ---------- Text-sektion ---------- */
+
+.info {
+  row-gap: var(--info-row-gap);
+  align-items: start;
+}
+
+/* Mobil: rubrik över hela bredden, grupperna två och två */
+.info__title {
+  grid-column: 1 / -1;
+  font-size: var(--text-subheading);
+  line-height: var(--leading-heading);
+  color: var(--color-text);
+}
+
+.info__group {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+  color: var(--color-text-body);
+}
+
+.info__heading {
+  font-size: var(--text-subheading);
+}
+
+.info__list {
+  font-size: var(--text-body);
+}
+
+/* Desktop: rubrik till vänster, grupperna i kolumn 5–8 och 9–12 */
+@media (min-width: 768px) {
+  .info__title {
+    grid-column: 1 / span 4;
+  }
+
+  .info__group {
+    grid-column: span 4;
+  }
+
+  /* Varannan grupp börjar i kolumn 5, resten hamnar i kolumn 9 */
+  .info__group:nth-of-type(odd) {
+    grid-column: 5 / span 4;
+  }
+}
+
 /* Skärmläsartext */
 .visually-hidden {
   position: absolute;

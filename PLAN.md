@@ -38,7 +38,7 @@ js/
 4. **Hero** ✅: bild, avdelare, "About"-etikett, textkolumner och Resume-länk.
 5. **Works – innehåll** ✅: avdelare, "Latest work", "Läs mer"-knapp (bara desktop), kategori, titel, bild och beskrivning. Två case på alla skärmstorlekar.
 6. **Works – slider** ✅: bildrad med scroll-snap och pilknappar som skrollar ett kort åt gången och inaktiveras i ändarna.
-7. **Text-sektion**: "Rubrik" plus grid med Tools/Education-listor.
+7. **Text-sektion** ✅: "Rubrik" plus grid med Tools/Education-listor.
 8. **Responsiv finjustering**: jämförelse med Figma på 375, 768, 1024 och 1440 px.
 9. **Avslut**: tillgänglighet (fokus, kontrast, alt-texter), validering, README.
 
