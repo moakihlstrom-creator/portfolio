@@ -66,8 +66,13 @@
         <p class="work__category">Animation</p>
         <h3 class="work__title">Familjhem, <br>Göteborg stad</h3>
 
-        <!-- Grön yta som i Figma (troligen en animation som inte kan exporteras) -->
-        <div class="media media--wide media--green work__media"></div>
+        <!-- Animationen startar ljudlöst och loopar. Ljud och paus via kontrollerna.
+             Den gröna bakgrunden syns medan videon laddar, som i Figma. -->
+        <div class="media media--wide media--green work__media">
+          <video class="work__video" src="videos/familjhem-animation.mp4" width="1280" height="720"
+                 autoplay muted loop playsinline controls preload="metadata"
+                 aria-label="Animation om familjehem: en plats att växa och dela vardagen, med trygghet och stabilitet under en längre tid."></video>
+        </div>
 
         <p class="work__text">I sovrummet använde jag två stolar som nattduksbord för flexibilitet, och sänggaveln har integrerade fack för extra förvaring. I vardagsrum placerade ett långt bord bakom soffan som matplats.</p>
 

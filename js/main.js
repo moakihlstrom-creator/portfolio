@@ -34,6 +34,15 @@ desktop.addEventListener('change', (event) => {
   if (event.matches) setMenu(false);
 });
 
+// ---------- Video ----------
+// Starta inte animationer av sig själva för den som valt minskad rörelse.
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach((video) => {
+    video.removeAttribute('autoplay');
+    video.pause();
+  });
+}
+
 // ---------- Slider ----------
 // Pilknapparna skrollar ett kort åt gången och inaktiveras i ändarna.
 document.querySelectorAll('.slider__track').forEach((track) => {
