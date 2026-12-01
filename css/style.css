@@ -1,3 +1,12 @@
+/* Corinthia (Google Fonts, SIL Open Font License – se fonts/OFL-Corinthia.txt) */
+@font-face {
+  font-family: "Corinthia";
+  src: url("../fonts/corinthia-regular-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Bas */
 body {
   background-color: var(--color-bg);
@@ -46,24 +55,45 @@ body {
 
 /* ---------- Navigation ---------- */
 
-/* Mobil: namn + Menu-knapp, 20 px padding runt om */
+/* Namn i Corinthia + länkar. 20 → 50 px luft ovanför och under. */
 .site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   max-width: var(--grid-max-width);
   margin-inline: auto;
-  padding: var(--grid-margin);
+  padding: var(--header-pad) var(--grid-margin);
 }
 
 .site-name,
 .menu-toggle {
   position: relative;
   z-index: 2; /* ovanför den öppna menyn */
-  font-size: var(--text-link);
-  line-height: var(--leading-tight);
   color: var(--color-text);
   white-space: nowrap;
+}
+
+.site-name {
+  font-family: var(--font-script);
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  /* Som i Figma: rutan går från versalhöjd till baslinje */
+  text-box: trim-both cap alphabetic;
+}
+
+/* Webbläsare utan text-box (t.ex. Firefox): ungefär samma höjd */
+@supports not (text-box: trim-both cap alphabetic) {
+  .site-name {
+    line-height: 0.55;
+  }
+}
+
+.menu-toggle,
+.site-nav__link {
+  font-family: var(--font-display);
+  font-weight: var(--weight-light);
+  font-size: var(--text-link);
+  line-height: var(--leading-tight);
 }
 
 /* Mobil: navigeringen är en helskärmsmeny som är dold tills den öppnas */
@@ -73,7 +103,7 @@ body {
   z-index: 1;
   overflow-y: auto;
   /* Börjar under headern (namnet) med en extra marginal */
-  padding: calc(var(--grid-margin) * 3 + var(--text-link)) var(--grid-margin) var(--grid-margin);
+  padding: calc(var(--header-pad) * 2 + var(--text-heading) * 0.55 + var(--grid-margin)) var(--grid-margin) var(--grid-margin);
   background-color: var(--color-bg);
   opacity: 0;
   visibility: hidden;
@@ -92,9 +122,12 @@ body {
   gap: var(--grid-gap);
 }
 
-.site-nav__link {
-  font-size: var(--text-heading);
-  line-height: var(--leading-heading);
+/* Länkarna i den öppna mobilmenyn är stora */
+@media (max-width: 767.98px) {
+  .site-nav__link {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+  }
 }
 
 body.menu-open {
@@ -108,16 +141,10 @@ body.menu-open {
   }
 }
 
-/* Desktop: stort namn + länkrad, 16 px vertikal padding */
+/* Desktop: namn + länkrad, nederkanterna i linje */
 @media (min-width: 768px) {
   .site-header {
-    align-items: flex-start;
-    padding-block: var(--grid-gap);
-  }
-
-  .site-name {
-    font-size: var(--text-heading);
-    line-height: var(--leading-heading);
+    align-items: flex-end;
   }
 
   .site-nav {
@@ -139,8 +166,6 @@ body.menu-open {
 
   .site-nav__link {
     display: block;
-    font-size: var(--text-link);
-    line-height: var(--leading-tight);
     white-space: nowrap;
   }
 
@@ -336,16 +361,17 @@ body.menu-open {
 
 /* ---------- Slider (bildrad) ---------- */
 
-/* Bildraden fortsätter ut till fönstrets högerkant */
-.works {
+/* Bildraderna fortsätter ut till fönstrets högerkant utan att sidan får sidoskroll */
+main {
   overflow-x: clip;
 }
 
-.work {
+.work,
+.projects {
   container-type: inline-size; /* 100cqi = gridens innerbredd */
 }
 
-.work__slider {
+.slider {
   grid-column: 1 / -1;
   min-width: 0;
   margin-right: calc(-1 * (var(--grid-margin) + max(0px, (100vw - var(--grid-max-width)) / 2)));
@@ -380,10 +406,6 @@ body.menu-open {
 
 .slider__item--wide {
   width: calc(var(--card-h) * 632 / 355);
-}
-
-.slider__item--tall {
-  width: calc(var(--card-h) * 9 / 16);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -461,52 +483,131 @@ body.menu-open {
   }
 }
 
-/* ---------- Text-sektion ---------- */
+/* ---------- Other projects ---------- */
 
-.info {
-  row-gap: var(--info-row-gap);
-  align-items: start;
+.projects {
+  row-gap: 20px;
+  align-items: center;
+  font-family: var(--font-display);
+  color: var(--color-text-body);
 }
 
-/* Mobil: rubrik över hela bredden, grupperna två och två */
-.info__title {
-  grid-column: 1 / -1;
-  font-size: var(--text-subheading);
+.projects__title {
+  grid-column: 1 / -3;
+  font-size: var(--text-title);
+  font-weight: var(--weight-roman);
   line-height: var(--leading-heading);
   color: var(--color-text);
 }
 
-.info__group {
-  grid-column: span 3;
+/* "Show all" + två fyrkantiga pilknappar med gemensamma kantlinjer */
+.projects__controls {
+  grid-column: -3 / -1;
+  justify-self: end;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  line-height: 30px;
-  letter-spacing: -0.02em;
+  align-items: center;
+}
+
+.projects__all,
+.projects__button {
+  height: 32px;
+  margin-right: -1px; /* kantlinjerna överlappar som i Figma */
+  border: 1px solid var(--color-text-body);
   color: var(--color-text-body);
 }
 
-.info__heading {
-  font-size: var(--text-subheading);
+.projects__all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  font-size: 10px;
+  font-weight: var(--weight-roman);
+  line-height: var(--leading-heading);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.info__list {
+.projects__button {
+  display: grid;
+  place-items: center;
+  width: 33.667px;
+}
+
+.projects__button:last-child {
+  margin-right: 0;
+}
+
+.projects__button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.projects__button:disabled {
+  color: var(--color-control-disabled);
+  cursor: default;
+}
+
+.projects__all:hover,
+.projects__button:not(:disabled):hover {
+  position: relative; /* hela kantlinjen syns ovanpå grannen */
+  background-color: var(--color-text-body);
+  color: var(--color-bg);
+}
+
+.projects__track {
+  gap: var(--projects-gap);
+}
+
+/* Projektkort: bild + typ + namn */
+.project {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.project:last-child {
+  scroll-snap-align: end;
+}
+
+.project__link {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--leading-heading);
+}
+
+.project__media {
+  height: var(--card-h);
+  margin-bottom: 10px;
+}
+
+.project__media--wide      { width: calc(var(--card-h) * 632 / 355); } /* 16:9 */
+.project__media--portrait  { width: calc(var(--card-h) * 4 / 5); }     /* 4:5 */
+.project__media--landscape { width: calc(var(--card-h) * 5 / 4); }     /* 5:4 */
+
+.project__type {
+  margin-bottom: 5px;
+  font-size: var(--text-label);
+  font-weight: var(--weight-light);
+}
+
+.project__name {
   font-size: var(--text-body);
+  font-weight: var(--weight-roman);
 }
 
-/* Desktop: rubrik till vänster, grupperna i kolumn 5–8 och 9–12 */
+.project__link:hover .project__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (min-width: 768px) {
-  .info__title {
+  .projects__title {
     grid-column: 1 / span 4;
   }
 
-  .info__group {
-    grid-column: span 4;
-  }
-
-  /* Varannan grupp börjar i kolumn 5, resten hamnar i kolumn 9 */
-  .info__group:nth-of-type(odd) {
-    grid-column: 5 / span 4;
+  /* Raden med rubrik och knappar är 53 px hög i Figma */
+  .projects__controls {
+    height: 53px;
   }
 }
 

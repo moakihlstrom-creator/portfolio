@@ -8,6 +8,9 @@
   <meta name="theme-color" content="#fffefb">
   <!-- Tom favicon tills en riktig ikon finns -->
   <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/corinthia-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Adobe Fonts (Neue Haas Grotesk Display Pro): lägg kit-länken här, t.ex.
+       <link rel="stylesheet" href="https://use.typekit.net/xxxxxxx.css"> -->
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
@@ -22,8 +25,8 @@
 
     <nav class="site-nav" id="site-nav" aria-label="Huvudmeny">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="#about">About</a></li>
         <li><a class="site-nav__link" href="#case">Case</a></li>
+        <li><a class="site-nav__link" href="#about">About</a></li>
         <li><a class="site-nav__link" href="#contact">Contact</a></li>
         <li><a class="site-nav__link" href="#contact">Contact</a></li>
       </ul>
@@ -68,20 +71,17 @@
 
         <p class="work__text">I sovrummet använde jag två stolar som nattduksbord för flexibilitet, och sänggaveln har integrerade fack för extra förvaring. I vardagsrum placerade ett långt bord bakom soffan som matplats.</p>
 
-        <!-- Bildrad: bred = 632×355, smal = 9:16. Kort 4 och 5 är tomma i Figma. -->
-        <div class="work__slider">
+        <!-- Bildrad: breda kort 632×355. Kort 2 och 4 är tomma i Figma. -->
+        <div class="slider work__slider">
           <ul class="slider__track" id="slider-familjhem" aria-label="Bilder från Familjhem, Göteborg stad" tabindex="0">
             <li class="slider__item slider__item--wide media">
               <img src="images/familjhem-1.png" width="1920" height="1080" loading="lazy" alt="Illustration: en vuxen, ett barn och en hund på promenad genom sommar, höst och vinter, med texten En plats att växa och dela vardagen.">
             </li>
-            <li class="slider__item slider__item--tall media">
-              <img src="images/familjhem-2.png" width="1080" height="1920" loading="lazy" alt="Illustration: en vuxen och ett barn planterar i en odlingslåda. Rubrik: Familjehem – trygghet och stabilitet under en längre tid.">
-            </li>
+            <li class="slider__item slider__item--wide media"></li>
             <li class="slider__item slider__item--wide media">
               <img src="images/familjhem-3.png" width="1920" height="1080" loading="lazy" alt="Illustration: en vuxen håller ömt om ett barn och en bebis. Rubrik: Familjehem – trygghet och stabilitet under en längre tid.">
             </li>
             <li class="slider__item slider__item--wide media"></li>
-            <li class="slider__item slider__item--tall media"></li>
           </ul>
         </div>
 
@@ -108,14 +108,21 @@
 
         <p class="work__text">I sovrummet använde jag två stolar som nattduksbord för flexibilitet, och sänggaveln har integrerade fack för extra förvaring. I vardagsrum placerade ett långt bord bakom soffan som matplats.</p>
 
-        <!-- Bildrad (platshållare): bred = 632×355, smal = 9:16 -->
-        <div class="work__slider">
+        <!-- Bildrad: breda kort 632×355 -->
+        <div class="slider work__slider">
           <ul class="slider__track" id="slider-vetenskapens-grand" aria-label="Bilder från Vetenskapens Gränd 41 kvm" tabindex="0">
-            <li class="slider__item slider__item--wide media"></li>
-            <li class="slider__item slider__item--tall media"></li>
-            <li class="slider__item slider__item--wide media"></li>
-            <li class="slider__item slider__item--wide media"></li>
-            <li class="slider__item slider__item--tall media"></li>
+            <li class="slider__item slider__item--wide media">
+              <img src="images/vetenskapens-grand-1.jpg" width="1600" height="1067" loading="lazy" alt="Visualisering av huset med orange fasad i ett tidigt skede, på en klippa vid vattnet.">
+            </li>
+            <li class="slider__item slider__item--wide media">
+              <img src="images/vetenskapens-grand-2.jpg" width="1600" height="1067" loading="lazy" alt="Visualisering av huset med vit fasad och en person på altanen, vid vattnet framför skogen.">
+            </li>
+            <li class="slider__item slider__item--wide media">
+              <img src="images/vetenskapens-grand-3.jpg" width="1600" height="1067" loading="lazy" alt="Visualisering av huset med vit fasad och röda fönsterpartier, som speglas i vattnet.">
+            </li>
+            <li class="slider__item slider__item--wide media">
+              <img src="images/vetenskapens-grand-4.jpg" width="1600" height="1067" loading="lazy" alt="Visualisering av huset med röd fasad, som speglas i vattnet framför skogen.">
+            </li>
           </ul>
         </div>
 
@@ -130,43 +137,68 @@
       </article>
     </section>
 
-    <!-- Text-sektion -->
-    <section class="info grid" aria-labelledby="info-title">
-      <h2 class="info__title" id="info-title">Rubrik</h2>
+    <!-- Other projects -->
+    <section class="projects grid" aria-labelledby="projects-title">
+      <h2 class="projects__title" id="projects-title">Other projects</h2>
 
-      <div class="info__group">
-        <h3 class="info__heading">Tools</h3>
-        <ul class="info__list">
-          <li>Figma</li>
-          <li>Adobe</li>
-          <li>3ds Max</li>
-        </ul>
+      <div class="projects__controls">
+        <a class="projects__all" href="#">Show all</a>
+        <button class="projects__button" type="button" data-dir="prev" aria-controls="slider-projects" aria-label="Föregående projekt" disabled>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.8333 10H4.16667M9.16667 15L4.16667 10L9.16667 5" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="projects__button" type="button" data-dir="next" aria-controls="slider-projects" aria-label="Nästa projekt">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.16667 10H15.8333M10.8333 15L15.8333 10L10.8333 5" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
 
-      <div class="info__group">
-        <h3 class="info__heading">Tools</h3>
-        <ul class="info__list">
-          <li>Figma</li>
-          <li>Adobe</li>
-          <li>3ds Max</li>
-        </ul>
-      </div>
-
-      <div class="info__group">
-        <h3 class="info__heading">Education</h3>
-        <ul class="info__list">
-          <li>Figma</li>
-          <li>Adobe</li>
-          <li>3ds Max</li>
-        </ul>
-      </div>
-
-      <div class="info__group">
-        <h3 class="info__heading">Tools</h3>
-        <ul class="info__list">
-          <li>Figma</li>
-          <li>Adobe</li>
-          <li>3ds Max</li>
+      <!-- Projektkort: bred = 16:9, porträtt = 4:5, liggande = 5:4 -->
+      <div class="slider">
+        <ul class="slider__track projects__track" id="slider-projects" aria-label="Andra projekt" tabindex="0">
+          <li class="project">
+            <a class="project__link" href="#">
+              <div class="media project__media project__media--wide">
+                <img src="images/blysjon-ostra.jpg" width="1600" height="1200" loading="lazy" alt="Visualisering av ett rött trähus vid vattnet framför en skog.">
+              </div>
+              <p class="project__type">CAD Drawing</p>
+              <h3 class="project__name">Blysjön Östra</h3>
+            </a>
+          </li>
+          <li class="project">
+            <a class="project__link" href="#">
+              <div class="media project__media project__media--portrait">
+                <img src="images/vetenskapens-grand-interior.jpg" width="800" height="1000" loading="lazy" alt="Visualisering av ett kök med grå skåp och en soffa i förgrunden.">
+              </div>
+              <p class="project__type">Interior design</p>
+              <h3 class="project__name">Vetenskapens Gränd</h3>
+            </a>
+          </li>
+          <li class="project">
+            <a class="project__link" href="#">
+              <div class="media project__media project__media--landscape">
+                <img src="images/gamla-nissastigen.jpg" width="1200" height="900" loading="lazy" alt="Visualisering av en matplats med runt träbord, rottingstolar och tre taklampor.">
+              </div>
+              <p class="project__type">Property makeover</p>
+              <h3 class="project__name">Gamla Nissastigen</h3>
+            </a>
+          </li>
+          <li class="project">
+            <a class="project__link" href="#">
+              <div class="media project__media project__media--portrait">
+                <img src="images/charles-the-first.jpg" width="799" height="1000" loading="lazy" alt="Visualisering av ett färgstarkt vardagsrum med blå och gula golvytor, en vit soffa och en stor abstrakt tavla.">
+              </div>
+              <p class="project__type">Abstraction Room</p>
+              <h3 class="project__name">Charles The First</h3>
+            </a>
+          </li>
+          <li class="project">
+            <a class="project__link" href="#">
+              <div class="media project__media project__media--landscape">
+                <img src="images/poseidon-hotel.jpg" width="1200" height="900" loading="lazy" alt="Visualisering av en hotellreception med vita valv, mönstrat golv och en blå vägg bakom disken med texten Poseidon.">
+              </div>
+              <p class="project__type">Santorini Hotel</p>
+              <h3 class="project__name">Poseidon Hotel</h3>
+            </a>
+          </li>
         </ul>
       </div>
     </section>

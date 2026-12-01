@@ -15,6 +15,11 @@
 
   /* Typsnitt */
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Neue Haas Grotesk Display Pro via Adobe Fonts. Helvetica Neue tills kitet är inkopplat. */
+  --font-display: "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-script: "Corinthia", cursive;                              /* namnet i navigeringen */
+  --weight-light: 300;                                              /* 45 Light */
+  --weight-roman: 400;                                              /* 55 Roman */
 
   /* Typsnittsstorlekar: 375 px → 1440 px */
   --text-heading: clamp(2rem, 1.2958rem + 3.0047vw, 4rem);         /* 32 → 64 */
@@ -22,6 +27,8 @@
   --text-body: clamp(1rem, 0.912rem + 0.3756vw, 1.25rem);          /* 16 → 20 */
   --text-link: clamp(1rem, 0.912rem + 0.3756vw, 1.25rem);          /* 16 → 20 */
   --text-case: clamp(1rem, 0.846rem + 0.6573vw, 1.4375rem);        /* 16 → 23 */
+  --text-title: clamp(1.5rem, 1.1479rem + 1.5023vw, 2.5rem);       /* 24 → 40, Other projects */
+  --text-label: clamp(0.75rem, 0.706rem + 0.1878vw, 0.875rem);     /* 12 → 14 */
 
   /* Radavstånd */
   --leading-tight: 1;
@@ -34,11 +41,14 @@
   --grid-gap: clamp(0.5rem, 0.3239rem + 0.7512vw, 1rem);           /* 8 → 16 */
   --grid-max-width: 1440px;
 
+  /* Navigation: luft ovanför och under */
+  --header-pad: clamp(1.25rem, 0.5898rem + 2.8169vw, 3.125rem);     /* 20 → 50 */
+
   /* Works: radavstånd i griden */
   --works-row-gap: clamp(1.25rem, 0.5898rem + 2.8169vw, 3.125rem);  /* 20 → 50 */
 
-  /* Text-sektion: radavstånd i griden */
-  --info-row-gap: clamp(2rem, 0.8556rem + 4.8826vw, 5.25rem);       /* 32 → 84 */
+  /* Other projects: avstånd mellan korten */
+  --projects-gap: clamp(1rem, 0.8019rem + 0.8451vw, 1.5625rem);     /* 16 → 25 */
 
   /* Slider-pilknappar: 47,56 → 56 px (ikon, gap och kant skalar med) */
   --control-size: clamp(2.9727rem, 2.7869rem + 0.7923vw, 3.5rem);
