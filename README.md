@@ -31,18 +31,28 @@ PLAN.md           – plan och beslut för bygget
 - **Flytande storlekar:** typsnitt, marginaler och avstånd skalar med `clamp()` från mobil (375 px) till desktop (1440 px). Värdena finns i `css/tokens.css` med Figma-måtten i kommentarerna.
 - **Surfplatta (768–1023 px):** hero-texterna staplas i stället för att ligga i två smala spalter.
 
-## Byt platshållare mot riktigt innehåll
+## Bilder
 
-Alla bilder är grå platshållare (`.media`). Så här byter du till en riktig bild:
+Bilderna ligger i `images/` och är hämtade från Figma:
+
+| Fil | Var |
+|---|---|
+| `portrait.jpg` | porträttet i hero (beskuret som i Figma) |
+| `familjhem-1.png`, `-2.png`, `-3.png` | bildraden i Familjhem-caset |
+| `vetenskapens-grand.jpg` | huvudbilden i Vetenskapens Gränd (beskuren som i Figma och nedskalad från 15 MB) |
+
+Grå rutor är fortfarande platshållare: kort 4–5 i Familjhem, hela bildraden i Vetenskapens Gränd och den gröna ytan (`media--green`) i Familjhem, som i Figma troligen är en animation.
+
+Så här byter du en platshållare mot en bild:
 
 ```html
 <!-- Före -->
-<div class="media media--wide work__media" role="img" aria-label="…"></div>
+<li class="slider__item slider__item--wide media"></li>
 
 <!-- Efter -->
-<div class="media media--wide work__media">
-  <img src="images/familjhem.jpg" alt="Beskrivning av bilden">
-</div>
+<li class="slider__item slider__item--wide media">
+  <img src="images/min-bild.jpg" width="1920" height="1080" loading="lazy" alt="Beskrivning av bilden">
+</li>
 ```
 
 Bilden fyller rutan och beskärs automatiskt (`object-fit: cover`). Formaten är:
@@ -58,7 +68,8 @@ Bildraden (`.slider__track`) kan ha hur många kort som helst. Lägg till eller 
 
 **Kvar att fylla i:**
 
-- [ ] Riktiga bilder och alt-texter
+- [x] Bilderna som finns i Figma
+- [ ] Bilder till de grå platshållarna och den gröna animationsytan
 - [ ] Länkar för "Läs mer" och Resume (pekar på `#` nu)
 - [ ] En kontaktsektion med `id="contact"`, eller ändra Contact-länkarna (två i navigeringen, som i Figma)
 - [ ] Riktig text i hero, case och text-sektionen ("Rubrik", "Tools" m.m.)

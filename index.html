@@ -36,8 +36,9 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero grid" id="about" aria-labelledby="about-title">
-      <!-- Platshållare för porträtt (4:5) -->
-      <div class="media media--portrait hero__media" role="img" aria-label="Porträtt av Moa Kihlström"></div>
+      <div class="media media--portrait hero__media">
+        <img src="images/portrait.jpg" width="679" height="848" alt="Svartvitt porträtt av Moa Kihlström">
+      </div>
 
       <hr class="divider">
 
@@ -62,16 +63,23 @@
         <p class="work__category">Animation</p>
         <h3 class="work__title">Familjhem, <br>Göteborg stad</h3>
 
-        <div class="media media--wide work__media" role="img" aria-label="Bild från Familjhem, Göteborg stad"></div>
+        <!-- Grön yta som i Figma (troligen en animation som inte kan exporteras) -->
+        <div class="media media--wide media--green work__media"></div>
 
         <p class="work__text">I sovrummet använde jag två stolar som nattduksbord för flexibilitet, och sänggaveln har integrerade fack för extra förvaring. I vardagsrum placerade ett långt bord bakom soffan som matplats.</p>
 
-        <!-- Bildrad (platshållare): bred = 632×355, smal = 9:16 -->
+        <!-- Bildrad: bred = 632×355, smal = 9:16. Kort 4 och 5 är tomma i Figma. -->
         <div class="work__slider">
           <ul class="slider__track" id="slider-familjhem" aria-label="Bilder från Familjhem, Göteborg stad" tabindex="0">
-            <li class="slider__item slider__item--wide media"></li>
-            <li class="slider__item slider__item--tall media"></li>
-            <li class="slider__item slider__item--wide media"></li>
+            <li class="slider__item slider__item--wide media">
+              <img src="images/familjhem-1.png" width="1920" height="1080" loading="lazy" alt="Illustration: en vuxen, ett barn och en hund på promenad genom sommar, höst och vinter, med texten En plats att växa och dela vardagen.">
+            </li>
+            <li class="slider__item slider__item--tall media">
+              <img src="images/familjhem-2.png" width="1080" height="1920" loading="lazy" alt="Illustration: en vuxen och ett barn planterar i en odlingslåda. Rubrik: Familjehem – trygghet och stabilitet under en längre tid.">
+            </li>
+            <li class="slider__item slider__item--wide media">
+              <img src="images/familjhem-3.png" width="1920" height="1080" loading="lazy" alt="Illustration: en vuxen håller ömt om ett barn och en bebis. Rubrik: Familjehem – trygghet och stabilitet under en längre tid.">
+            </li>
             <li class="slider__item slider__item--wide media"></li>
             <li class="slider__item slider__item--tall media"></li>
           </ul>
@@ -94,7 +102,9 @@
         <p class="work__category">Animation</p>
         <h3 class="work__title">Vetenskapens Gränd 41 kvm</h3>
 
-        <div class="media media--wide work__media" role="img" aria-label="Bild från Vetenskapens Gränd 41 kvm"></div>
+        <div class="media media--wide work__media">
+          <img src="images/vetenskapens-grand.jpg" width="1600" height="898" loading="lazy" alt="Visualisering av ett rött trähus med stora fönster och altan, vid vattnet framför en skog.">
+        </div>
 
         <p class="work__text">I sovrummet använde jag två stolar som nattduksbord för flexibilitet, och sänggaveln har integrerade fack för extra förvaring. I vardagsrum placerade ett långt bord bakom soffan som matplats.</p>
 

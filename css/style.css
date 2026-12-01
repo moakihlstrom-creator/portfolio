@@ -175,6 +175,10 @@ body.menu-open {
   aspect-ratio: 4 / 5;
 }
 
+.media--green {
+  background-color: var(--color-familjhem-green);
+}
+
 .media--wide {
   aspect-ratio: 632 / 355; /* ca 16:9, exakt som Media Card i Figma */
 }
