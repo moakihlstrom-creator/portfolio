@@ -69,12 +69,11 @@ Bilderna ligger i `images/` och är hämtade från Figma. Stora original är ned
 | Fil | Var |
 |---|---|
 | `portrait.jpg` | porträttet i hero (beskuret som i Figma) |
-| `familjhem-1.png`, `familjhem-3.png` | bildraden i Familjhem |
+| `familjhem-1–4.png` | bildraden i Familjhem |
 | `vetenskapens-grand.jpg` | huvudbilden i Vetenskapens Gränd |
 | `vetenskapens-grand-1–4.jpg` | bildraden i Vetenskapens Gränd |
 | `blysjon-ostra.jpg`, `vetenskapens-grand-interior.jpg`, `gamla-nissastigen.jpg`, `charles-the-first.jpg`, `poseidon-hotel.jpg` | Other projects |
 
-Grå rutor är platshållare: kort 2 och 4 i Familjhems bildrad.
 
 **Video:** `videos/familjhem-animation.mp4` är huvudbilden i Familjhem (komprimerad till 720p, 12 MB, från `Hela_Animation_Liggande_MoaK_med_ljud_v5_tyst_svisch.mp4`). Den startar ljudlöst och loopar; ljud och paus finns i kontrollerna. Figma kan inte exportera video, så en ny version måste läggas in manuellt.
 
@@ -104,7 +103,6 @@ Bildraderna (`.slider__track`) kan ha hur många kort som helst.
 **Kvar att fylla i:**
 
 - [ ] Adobe Fonts-länken för Neue Haas Grotesk Display
-- [ ] Bilder till de grå platshållarna
 - [ ] Länkar för "Läs mer", Resume, "Show all" och projektkorten (pekar på `#` nu)
 - [ ] En kontaktsektion med `id="contact"`, eller ändra Contact-länkarna (två i navigeringen, som i Figma)
 - [ ] Riktig text i hero och case
